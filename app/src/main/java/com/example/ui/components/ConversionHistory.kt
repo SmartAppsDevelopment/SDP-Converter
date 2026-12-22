@@ -215,7 +215,7 @@ fun ConversionHistoryItem(
                 text = record.dpValue,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 15.sp
                 ),
                 color = MaterialTheme.colorScheme.onSurface,
@@ -244,7 +244,7 @@ fun ConversionHistoryItem(
                 text = record.sdpValue.toString(),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 15.sp
                 ),
                 color = extendedColors.resultAccent,

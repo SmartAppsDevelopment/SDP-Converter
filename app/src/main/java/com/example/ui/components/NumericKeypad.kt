@@ -223,14 +223,14 @@ fun KeypadButton(
         KeypadButtonStyle.PRIMARY -> when {
             isPressed -> extendedColors.primaryAccentPressed
             isEmphasized -> MaterialTheme.colorScheme.primary
-            else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+            else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
         }
     }
 
     val borderStroke = when (style) {
         KeypadButtonStyle.PRIMARY -> BorderStroke(
             1.dp,
-            MaterialTheme.colorScheme.primary.copy(alpha = if (isEmphasized) 0.8f else 0.35f)
+            MaterialTheme.colorScheme.primary.copy(alpha = if (isEmphasized) 0.9f else 0.45f)
         )
         KeypadButtonStyle.DIGIT -> BorderStroke(1.dp, extendedColors.borderSubtle)
         KeypadButtonStyle.UTILITY -> BorderStroke(1.dp, extendedColors.borderSubtle)
@@ -244,33 +244,33 @@ fun KeypadButton(
             extendedColors.textMuted
         }
         KeypadButtonStyle.PRIMARY -> MaterialTheme.colorScheme.onPrimary.copy(
-            alpha = if (isEmphasized) 1f else 0.8f
+            alpha = if (isEmphasized) 1f else 0.92f
         )
     }
 
     val textStyle = when (style) {
         KeypadButtonStyle.DIGIT -> MaterialTheme.typography.labelLarge.copy(
             fontFamily = JetBrainsMonoFontFamily,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.Normal,
             fontSize = 22.sp
         )
         KeypadButtonStyle.UTILITY -> if (label == ".") {
             MaterialTheme.typography.labelLarge.copy(
                 fontFamily = JetBrainsMonoFontFamily,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Normal,
                 fontSize = 24.sp
             )
         } else {
             MaterialTheme.typography.titleMedium.copy(
                 fontFamily = SpaceGroteskFontFamily,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Normal,
                 fontSize = 16.sp,
                 letterSpacing = 0.8.sp
             )
         }
         KeypadButtonStyle.PRIMARY -> MaterialTheme.typography.labelLarge.copy(
             fontFamily = JetBrainsMonoFontFamily,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Normal,
             fontSize = 28.sp
         )
     }

@@ -1,99 +1,103 @@
 package com.example.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.example.R
 
 val SpaceGroteskFontFamily = FontFamily(
-    Font(R.font.space_grotesk, FontWeight.Normal),
-    Font(R.font.space_grotesk, FontWeight.Medium),
-    Font(R.font.space_grotesk, FontWeight.SemiBold),
-    Font(R.font.space_grotesk, FontWeight.Bold)
+    Font(R.font.space_grotesk, FontWeight.Normal)
 )
 
 val InterFontFamily = FontFamily(
-    Font(R.font.inter, FontWeight.Normal),
-    Font(R.font.inter, FontWeight.Medium),
-    Font(R.font.inter, FontWeight.SemiBold),
-    Font(R.font.inter, FontWeight.Bold)
+    Font(R.font.inter, FontWeight.Normal)
 )
 
 val JetBrainsMonoFontFamily = FontFamily(
-    Font(R.font.jetbrains_mono, FontWeight.Normal),
-    Font(R.font.jetbrains_mono, FontWeight.Medium),
-    Font(R.font.jetbrains_mono, FontWeight.SemiBold),
-    Font(R.font.jetbrains_mono, FontWeight.Bold)
+    Font(R.font.jetbrains_mono, FontWeight.Normal)
 )
+
+private val SafePlatformTextStyle = PlatformTextStyle(includeFontPadding = true)
 
 val AppTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 52.sp,
-        lineHeight = 68.sp,
-        letterSpacing = (-1.5).sp,
-        fontFeatureSettings = "tnum"
+        fontWeight = FontWeight.Normal,
+        fontSize = 48.sp,
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = (-1.0).sp,
+        fontFeatureSettings = "tnum",
+        platformStyle = SafePlatformTextStyle
     ),
     displayMedium = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 40.sp,
-        lineHeight = 54.sp,
-        letterSpacing = (-1.0).sp,
-        fontFeatureSettings = "tnum"
+        fontWeight = FontWeight.Normal,
+        fontSize = 38.sp,
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = (-0.5).sp,
+        fontFeatureSettings = "tnum",
+        platformStyle = SafePlatformTextStyle
     ),
     headlineSmall = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Normal,
         fontSize = 22.sp,
-        lineHeight = 30.sp,
+        lineHeight = TextUnit.Unspecified,
         letterSpacing = (-0.2).sp,
-        fontFeatureSettings = "tnum"
+        fontFeatureSettings = "tnum",
+        platformStyle = SafePlatformTextStyle
     ),
     titleMedium = TextStyle(
         fontFamily = SpaceGroteskFontFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
-        lineHeight = 22.sp,
-        letterSpacing = 0.1.sp
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = 0.2.sp,
+        platformStyle = SafePlatformTextStyle
     ),
     bodyMedium = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
-        lineHeight = 21.sp,
-        fontFeatureSettings = "tnum"
+        lineHeight = TextUnit.Unspecified,
+        fontFeatureSettings = "tnum",
+        platformStyle = SafePlatformTextStyle
     ),
     bodySmall = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
-        lineHeight = 18.sp,
-        letterSpacing = 0.1.sp
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = 0.1.sp,
+        platformStyle = SafePlatformTextStyle
     ),
     labelLarge = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Normal,
         fontSize = 22.sp,
-        lineHeight = 30.sp,
-        fontFeatureSettings = "tnum"
+        lineHeight = TextUnit.Unspecified,
+        fontFeatureSettings = "tnum",
+        platformStyle = SafePlatformTextStyle
     ),
     labelMedium = TextStyle(
         fontFamily = SpaceGroteskFontFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 1.2.sp
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = 1.2.sp,
+        platformStyle = SafePlatformTextStyle
     ),
     labelSmall = TextStyle(
         fontFamily = InterFontFamily,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.4.sp
+        lineHeight = TextUnit.Unspecified,
+        letterSpacing = 0.4.sp,
+        platformStyle = SafePlatformTextStyle
     )
 )
