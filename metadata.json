@@ -1,0 +1,6 @@
+{
+  "name": "DP to SDP",
+  "description": "A minimal, dark-themed calculator to instantly convert Android DP values to SDP with persistent conversion history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

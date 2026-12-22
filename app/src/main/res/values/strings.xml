@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">DP to SDP</string>
+    <string name="history_title">RECENT CONVERSIONS</string>
+    <string name="history_clear_all">CLEAR ALL</string>
+    <string name="history_empty_title">No saved conversions</string>
+    <string name="history_empty_subtitle">Press = to save the current conversion here</string>
+    <string name="history_item_separator">:</string>
+    <string name="history_item_cd">Restore %1$s dp equals %2$s sdp</string>
+    <string name="display_dp_label">DP VALUE</string>
+    <string name="display_dp_unit">dp</string>
+    <string name="display_sdp_unit">SDP</string>
+    <string name="display_copy_cd">Copy SDP value</string>
+    <string name="display_copied_snackbar">Copied %1$s SDP</string>
+    <string name="display_saved_hint">Saved to history</string>
+    <string name="keypad_decimal">.</string>
+    <string name="keypad_clear">AC</string>
+    <string name="keypad_equals">=</string>
+    <string name="keypad_backspace_cd">Backspace</string>
+    <string name="keypad_clear_cd">All clear</string>
+    <string name="keypad_equals_cd">Save conversion to history</string>
+    <string name="keypad_decimal_cd">Decimal point</string>
+</resources>
