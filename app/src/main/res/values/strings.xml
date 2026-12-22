@@ -19,4 +19,6 @@
     <string name="keypad_clear_cd">All clear</string>
     <string name="keypad_equals_cd">Save conversion to history</string>
     <string name="keypad_decimal_cd">Decimal point</string>
+    <string name="theme_switch_to_light_cd">Switch to light theme</string>
+    <string name="theme_switch_to_dark_cd">Switch to dark theme</string>
 </resources>

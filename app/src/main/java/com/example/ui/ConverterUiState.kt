@@ -11,6 +11,7 @@ data class ConverterUiState(
     val conversion: ConversionResult = DpSdpConverter.convert(""),
     val history: List<ConversionRecord> = emptyList(),
     val isHistoryLoaded: Boolean = false,
+    val isDarkTheme: Boolean = true,
     val lastSavedFeedbackId: Long = 0L
 ) {
     val canSaveToHistory: Boolean

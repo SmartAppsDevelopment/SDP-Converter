@@ -4,6 +4,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -32,6 +33,25 @@ private val ConverterDarkColorScheme = darkColorScheme(
     outlineVariant = ElevatedBorder
 )
 
+private val ConverterLightColorScheme = lightColorScheme(
+    primary = LightPrimaryAccent,
+    onPrimary = LightSurface,
+    primaryContainer = LightPrimaryContainerTint,
+    onPrimaryContainer = LightPrimaryAccent,
+    secondary = LightResultAccent,
+    onSecondary = LightSurface,
+    secondaryContainer = LightResultContainerTint,
+    onSecondaryContainer = LightResultAccent,
+    background = LightBackground,
+    onBackground = LightTextPrimary,
+    surface = LightSurface,
+    onSurface = LightTextPrimary,
+    surfaceVariant = LightSecondarySurface,
+    onSurfaceVariant = LightTextSecondary,
+    outline = LightSubtleBorder,
+    outlineVariant = LightElevatedBorder
+)
+
 val ConverterShapes = Shapes(
     small = RoundedCornerShape(12.dp),
     medium = RoundedCornerShape(16.dp),
@@ -41,16 +61,42 @@ val ConverterShapes = Shapes(
 
 @Immutable
 data class ConverterExtendedColors(
-    val secondarySurface: Color = AppSecondarySurface,
-    val utilityKeySurface: Color = UtilityKeySurface,
-    val utilityKeyPressed: Color = UtilityKeyPressed,
-    val primaryAccentPressed: Color = PrimaryAccentPressed,
-    val resultAccent: Color = ResultAccent,
-    val resultContainerTint: Color = ResultContainerTint,
-    val primaryContainerTint: Color = PrimaryContainerTint,
-    val borderSubtle: Color = SubtleBorder,
-    val borderStrong: Color = ElevatedBorder,
-    val textMuted: Color = TextSecondary
+    val secondarySurface: Color,
+    val utilityKeySurface: Color,
+    val utilityKeyPressed: Color,
+    val primaryAccentPressed: Color,
+    val resultAccent: Color,
+    val resultContainerTint: Color,
+    val primaryContainerTint: Color,
+    val borderSubtle: Color,
+    val borderStrong: Color,
+    val textMuted: Color
+)
+
+private val DarkExtendedColors = ConverterExtendedColors(
+    secondarySurface = AppSecondarySurface,
+    utilityKeySurface = UtilityKeySurface,
+    utilityKeyPressed = UtilityKeyPressed,
+    primaryAccentPressed = PrimaryAccentPressed,
+    resultAccent = ResultAccent,
+    resultContainerTint = ResultContainerTint,
+    primaryContainerTint = PrimaryContainerTint,
+    borderSubtle = SubtleBorder,
+    borderStrong = ElevatedBorder,
+    textMuted = TextSecondary
+)
+
+private val LightExtendedColors = ConverterExtendedColors(
+    secondarySurface = LightSecondarySurface,
+    utilityKeySurface = LightUtilityKeySurface,
+    utilityKeyPressed = LightUtilityKeyPressed,
+    primaryAccentPressed = LightPrimaryAccentPressed,
+    resultAccent = LightResultAccent,
+    resultContainerTint = LightResultContainerTint,
+    primaryContainerTint = LightPrimaryContainerTint,
+    borderSubtle = LightSubtleBorder,
+    borderStrong = LightElevatedBorder,
+    textMuted = LightTextSecondary
 )
 
 @Immutable
@@ -63,7 +109,7 @@ data class ConverterSpacing(
     val xl: Dp = 24.dp
 )
 
-val LocalConverterColors = staticCompositionLocalOf { ConverterExtendedColors() }
+val LocalConverterColors = staticCompositionLocalOf { DarkExtendedColors }
 val LocalConverterSpacing = staticCompositionLocalOf { ConverterSpacing() }
 
 object ConverterTheme {
@@ -79,13 +125,19 @@ object ConverterTheme {
 }
 
 @Composable
-fun DpToSdpTheme(content: @Composable () -> Unit) {
+fun DpToSdpTheme(
+    darkTheme: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = if (darkTheme) ConverterDarkColorScheme else ConverterLightColorScheme
+    val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+
     CompositionLocalProvider(
-        LocalConverterColors provides ConverterExtendedColors(),
+        LocalConverterColors provides extendedColors,
         LocalConverterSpacing provides ConverterSpacing()
     ) {
         MaterialTheme(
-            colorScheme = ConverterDarkColorScheme,
+            colorScheme = colorScheme,
             typography = AppTypography,
             shapes = ConverterShapes,
             content = content

@@ -34,7 +34,7 @@ val AppTypography = Typography(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 52.sp,
-        lineHeight = 58.sp,
+        lineHeight = 68.sp,
         letterSpacing = (-1.5).sp,
         fontFeatureSettings = "tnum"
     ),
@@ -42,7 +42,7 @@ val AppTypography = Typography(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 40.sp,
-        lineHeight = 46.sp,
+        lineHeight = 54.sp,
         letterSpacing = (-1.0).sp,
         fontFeatureSettings = "tnum"
     ),
@@ -50,7 +50,7 @@ val AppTypography = Typography(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 22.sp,
-        lineHeight = 28.sp,
+        lineHeight = 30.sp,
         letterSpacing = (-0.2).sp,
         fontFeatureSettings = "tnum"
     ),
@@ -58,28 +58,28 @@ val AppTypography = Typography(
         fontFamily = SpaceGroteskFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
-        lineHeight = 20.sp,
+        lineHeight = 22.sp,
         letterSpacing = 0.1.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
-        lineHeight = 20.sp,
+        lineHeight = 21.sp,
         fontFeatureSettings = "tnum"
     ),
     bodySmall = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
-        lineHeight = 16.sp,
+        lineHeight = 18.sp,
         letterSpacing = 0.1.sp
     ),
     labelLarge = TextStyle(
         fontFamily = JetBrainsMonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 22.sp,
-        lineHeight = 26.sp,
+        lineHeight = 30.sp,
         fontFeatureSettings = "tnum"
     ),
     labelMedium = TextStyle(
@@ -93,7 +93,7 @@ val AppTypography = Typography(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
-        lineHeight = 14.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.4.sp
     )
 )

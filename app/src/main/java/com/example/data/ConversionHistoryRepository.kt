@@ -3,6 +3,7 @@ package com.example.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -21,8 +22,10 @@ private val Context.historyDataStore: DataStore<Preferences> by preferencesDataS
 
 interface ConversionHistoryRepository {
     val historyFlow: Flow<List<ConversionRecord>>
+    val isDarkThemeFlow: Flow<Boolean>
     suspend fun saveConversion(dpValue: String, sdpValue: Long, timestampMillis: Long = System.currentTimeMillis())
     suspend fun clearHistory()
+    suspend fun setDarkTheme(isDark: Boolean)
 }
 
 class DataStoreConversionHistoryRepository(
@@ -31,7 +34,7 @@ class DataStoreConversionHistoryRepository(
 
     private val dataStore = context.applicationContext.historyDataStore
 
-    override val historyFlow: Flow<List<ConversionRecord>> = dataStore.data
+    private val safePreferencesFlow: Flow<Preferences> = dataStore.data
         .catch { exception ->
             if (exception is IOException) {
                 emit(emptyPreferences())
@@ -39,8 +42,15 @@ class DataStoreConversionHistoryRepository(
                 throw exception
             }
         }
+
+    override val historyFlow: Flow<List<ConversionRecord>> = safePreferencesFlow
         .map { preferences ->
             decodeHistory(preferences[KEY_HISTORY_ENTRIES].orEmpty())
+        }
+
+    override val isDarkThemeFlow: Flow<Boolean> = safePreferencesFlow
+        .map { preferences ->
+            preferences[KEY_IS_DARK_THEME] ?: true
         }
 
     override suspend fun saveConversion(
@@ -77,6 +87,12 @@ class DataStoreConversionHistoryRepository(
         }
     }
 
+    override suspend fun setDarkTheme(isDark: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_IS_DARK_THEME] = isDark
+        }
+    }
+
     private fun encodeHistory(records: List<ConversionRecord>): String {
         return records.joinToString(separator = RECORD_SEPARATOR) { record ->
             "${record.dpValue}$FIELD_SEPARATOR${record.sdpValue}$FIELD_SEPARATOR${record.timestampMillis}"
@@ -105,6 +121,7 @@ class DataStoreConversionHistoryRepository(
 
     companion object {
         private val KEY_HISTORY_ENTRIES = stringPreferencesKey("conversion_history_entries")
+        private val KEY_IS_DARK_THEME = booleanPreferencesKey("is_dark_theme")
         private const val RECORD_SEPARATOR = "\n"
         private const val FIELD_SEPARATOR = "|"
     }

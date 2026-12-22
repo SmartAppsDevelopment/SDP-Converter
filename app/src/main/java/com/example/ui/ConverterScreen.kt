@@ -53,6 +53,7 @@ fun ConverterScreen(
         onKeyPressed = viewModel::onKeyPressed,
         onHistoryItemClick = viewModel::onHistoryItemSelected,
         onClearHistory = viewModel::onClearHistory,
+        onToggleTheme = viewModel::onToggleTheme,
         onCopySdp = { sdpValue ->
             copyToClipboard(context = context, text = sdpValue)
             val message = context.getString(R.string.display_copied_snackbar, sdpValue)
@@ -75,6 +76,7 @@ private fun ConverterScreenContent(
     onKeyPressed: (KeypadKey) -> Unit,
     onHistoryItemClick: (com.example.domain.ConversionRecord) -> Unit,
     onClearHistory: () -> Unit,
+    onToggleTheme: () -> Unit,
     onCopySdp: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -110,11 +112,11 @@ private fun ConverterScreenContent(
                     .widthIn(max = 520.dp)
                     .padding(horizontal = spacing.md, vertical = spacing.sm)
             ) {
-                val isCompactHeight = maxHeight < 660.dp
-                val historyHeight = (maxHeight * if (isCompactHeight) 0.24f else 0.29f)
-                    .coerceIn(132.dp, 240.dp)
-                val keypadButtonHeight = (maxHeight * if (isCompactHeight) 0.072f else 0.076f)
-                    .coerceIn(48.dp, 64.dp)
+                val isCompactHeight = maxHeight < 680.dp
+                val historyHeight = (maxHeight * if (isCompactHeight) 0.22f else 0.27f)
+                    .coerceIn(124.dp, 224.dp)
+                val keypadButtonHeight = (maxHeight * if (isCompactHeight) 0.068f else 0.074f)
+                    .coerceIn(48.dp, 62.dp)
 
                 Column(
                     modifier = Modifier.fillMaxSize()
@@ -135,7 +137,9 @@ private fun ConverterScreenContent(
                         conversion = uiState.conversion,
                         lastSavedFeedbackId = uiState.lastSavedFeedbackId,
                         canCopyResult = uiState.canCopyResult,
+                        isDarkTheme = uiState.isDarkTheme,
                         isCompactHeight = isCompactHeight,
+                        onToggleTheme = onToggleTheme,
                         onCopySdp = onCopySdp,
                         modifier = Modifier
                             .fillMaxWidth()

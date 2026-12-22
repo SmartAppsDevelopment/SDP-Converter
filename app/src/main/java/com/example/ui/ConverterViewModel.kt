@@ -30,6 +30,13 @@ class ConverterViewModel(
                 }
             }
         }
+        viewModelScope.launch {
+            historyRepository.isDarkThemeFlow.collect { isDark ->
+                _uiState.update { current ->
+                    current.copy(isDarkTheme = isDark)
+                }
+            }
+        }
     }
 
     fun onKeyPressed(key: KeypadKey) {
@@ -50,6 +57,16 @@ class ConverterViewModel(
     fun onClearHistory() {
         viewModelScope.launch {
             historyRepository.clearHistory()
+        }
+    }
+
+    fun onToggleTheme() {
+        val nextIsDark = !_uiState.value.isDarkTheme
+        _uiState.update { current ->
+            current.copy(isDarkTheme = nextIsDark)
+        }
+        viewModelScope.launch {
+            historyRepository.setDarkTheme(nextIsDark)
         }
     }
 

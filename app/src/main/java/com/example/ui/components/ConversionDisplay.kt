@@ -1,11 +1,13 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +25,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -58,7 +63,9 @@ fun ConversionDisplay(
     conversion: ConversionResult,
     lastSavedFeedbackId: Long,
     canCopyResult: Boolean,
+    isDarkTheme: Boolean,
     isCompactHeight: Boolean,
+    onToggleTheme: () -> Unit,
     onCopySdp: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,15 +99,15 @@ fun ConversionDisplay(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = if (isCompactHeight) 8.dp else 14.dp)
+            .padding(vertical = if (isCompactHeight) 6.dp else 10.dp)
             .testTag("conversion_display"),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Top label row + transient saved pill
+        // Top label row + transient saved pill + dark/light theme toggle
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp),
+                .padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -121,31 +128,70 @@ fun ConversionDisplay(
                 )
             }
 
-            AnimatedVisibility(
-                visible = showSavedBadge,
-                enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.9f),
-                exit = fadeOut(tween(180)) + scaleOut(targetScale = 0.95f)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = extendedColors.primaryContainerTint,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f))
+                AnimatedVisibility(
+                    visible = showSavedBadge,
+                    enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.9f),
+                    exit = fadeOut(tween(180)) + scaleOut(targetScale = 0.95f)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Check,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(12.dp)
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = extendedColors.primaryContainerTint,
+                        border = BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
                         )
-                        Text(
-                            text = stringResource(R.string.display_saved_hint),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.display_saved_hint),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                }
+
+                IconButton(
+                    onClick = onToggleTheme,
+                    modifier = Modifier.testTag("theme_toggle_button")
+                ) {
+                    AnimatedContent(
+                        targetState = isDarkTheme,
+                        transitionSpec = {
+                            (fadeIn(tween(180)) + scaleIn(initialScale = 0.8f)) togetherWith
+                                (fadeOut(tween(140)) + scaleOut(targetScale = 0.8f))
+                        },
+                        label = "theme_icon_transition"
+                    ) { currentlyDark ->
+                        Icon(
+                            imageVector = if (currentlyDark) {
+                                Icons.Rounded.LightMode
+                            } else {
+                                Icons.Rounded.DarkMode
+                            },
+                            contentDescription = stringResource(
+                                if (currentlyDark) {
+                                    R.string.theme_switch_to_light_cd
+                                } else {
+                                    R.string.theme_switch_to_dark_cd
+                                }
+                            ),
+                            tint = extendedColors.textMuted,
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
@@ -160,7 +206,7 @@ fun ConversionDisplay(
             horizontalAlignment = Alignment.End
         ) {
             Row(
-                verticalAlignment = Alignment.Bottom,
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.End,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -170,7 +216,8 @@ fun ConversionDisplay(
                         fontFamily = JetBrainsMonoFontFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = dpFontSize,
-                        lineHeight = dpFontSize * 1.1f
+                        lineHeight = dpFontSize * 1.32f,
+                        platformStyle = PlatformTextStyle(includeFontPadding = true)
                     ),
                     color = if (isEmptyInput) {
                         extendedColors.textMuted.copy(alpha = 0.45f)
@@ -179,15 +226,16 @@ fun ConversionDisplay(
                     },
                     textAlign = TextAlign.End,
                     maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f, fill = false)
+                        .alignByBaseline()
                         .testTag("dp_input_value")
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Box(
                     modifier = Modifier
-                        .padding(bottom = if (isCompactHeight) 8.dp else 10.dp)
                         .width(2.dp)
                         .height(if (isCompactHeight) 28.dp else 34.dp)
                         .clip(RoundedCornerShape(1.dp))
@@ -202,20 +250,23 @@ fun ConversionDisplay(
                     text = stringResource(R.string.display_dp_unit),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontFamily = SpaceGroteskFontFamily,
-                        fontSize = if (isCompactHeight) 15.sp else 17.sp
+                        fontSize = if (isCompactHeight) 15.sp else 17.sp,
+                        lineHeight = if (isCompactHeight) 20.sp else 24.sp
                     ),
                     color = extendedColors.textMuted,
-                    modifier = Modifier.padding(bottom = if (isCompactHeight) 6.dp else 8.dp)
+                    modifier = Modifier.alignByBaseline()
                 )
             }
 
-            Spacer(modifier = Modifier.height(if (isCompactHeight) 4.dp else 8.dp))
+            Spacer(modifier = Modifier.height(if (isCompactHeight) 2.dp else 6.dp))
 
             Text(
                 text = conversion.formulaText,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = JetBrainsMonoFontFamily,
-                    fontSize = if (isCompactHeight) 13.sp else 15.sp
+                    fontSize = if (isCompactHeight) 13.sp else 15.sp,
+                    lineHeight = if (isCompactHeight) 20.sp else 22.sp,
+                    platformStyle = PlatformTextStyle(includeFontPadding = true)
                 ),
                 color = extendedColors.textMuted,
                 maxLines = 1,
@@ -224,7 +275,7 @@ fun ConversionDisplay(
             )
         }
 
-        // Prominent SDP result container
+        // Prominent SDP result container with generous vertical clearance to prevent glyph clipping
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -250,8 +301,8 @@ fun ConversionDisplay(
                     .padding(
                         start = spacing.xs,
                         end = spacing.md,
-                        top = if (isCompactHeight) 8.dp else 12.dp,
-                        bottom = if (isCompactHeight) 8.dp else 12.dp
+                        top = if (isCompactHeight) 10.dp else 14.dp,
+                        bottom = if (isCompactHeight) 10.dp else 14.dp
                     ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -286,7 +337,8 @@ fun ConversionDisplay(
                             text = "≈ ${conversion.exactSdpFormatted}",
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontFamily = JetBrainsMonoFontFamily,
-                                fontSize = 12.sp
+                                fontSize = 12.sp,
+                                lineHeight = 18.sp
                             ),
                             color = extendedColors.textMuted,
                             maxLines = 1
@@ -295,7 +347,7 @@ fun ConversionDisplay(
                 }
 
                 Row(
-                    verticalAlignment = Alignment.Bottom,
+                    verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
@@ -304,7 +356,8 @@ fun ConversionDisplay(
                             fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = sdpFontSize,
-                            lineHeight = sdpFontSize * 1.1f
+                            lineHeight = sdpFontSize * 1.35f,
+                            platformStyle = PlatformTextStyle(includeFontPadding = true)
                         ),
                         color = if (conversion.isZeroOrEmpty) {
                             extendedColors.textMuted.copy(alpha = 0.6f)
@@ -312,7 +365,11 @@ fun ConversionDisplay(
                             extendedColors.resultAccent
                         },
                         maxLines = 1,
-                        modifier = Modifier.testTag("sdp_output_value")
+                        softWrap = false,
+                        modifier = Modifier
+                            .alignByBaseline()
+                            .padding(vertical = 2.dp)
+                            .testTag("sdp_output_value")
                     )
                     Text(
                         text = stringResource(R.string.display_sdp_unit),
@@ -320,6 +377,7 @@ fun ConversionDisplay(
                             fontFamily = SpaceGroteskFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = if (isCompactHeight) 14.sp else 16.sp,
+                            lineHeight = if (isCompactHeight) 20.sp else 22.sp,
                             letterSpacing = 1.sp
                         ),
                         color = if (conversion.isZeroOrEmpty) {
@@ -327,7 +385,7 @@ fun ConversionDisplay(
                         } else {
                             extendedColors.resultAccent.copy(alpha = 0.85f)
                         },
-                        modifier = Modifier.padding(bottom = if (isCompactHeight) 5.dp else 7.dp)
+                        modifier = Modifier.alignByBaseline()
                     )
                 }
             }
@@ -337,16 +395,16 @@ fun ConversionDisplay(
 
 private fun calculateAdaptiveDpFontSize(length: Int, isCompact: Boolean): TextUnit {
     return when {
-        length <= 5 -> if (isCompact) 42.sp else 54.sp
-        length <= 8 -> if (isCompact) 34.sp else 42.sp
-        else -> if (isCompact) 28.sp else 34.sp
+        length <= 5 -> if (isCompact) 40.sp else 50.sp
+        length <= 8 -> if (isCompact) 32.sp else 40.sp
+        else -> if (isCompact) 26.sp else 32.sp
     }
 }
 
 private fun calculateAdaptiveSdpFontSize(length: Int, isCompact: Boolean): TextUnit {
     return when {
-        length <= 5 -> if (isCompact) 32.sp else 42.sp
-        length <= 7 -> if (isCompact) 26.sp else 34.sp
-        else -> if (isCompact) 22.sp else 28.sp
+        length <= 5 -> if (isCompact) 30.sp else 38.sp
+        length <= 7 -> if (isCompact) 24.sp else 32.sp
+        else -> if (isCompact) 20.sp else 26.sp
     }
 }
