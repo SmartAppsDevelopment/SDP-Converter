@@ -20,9 +20,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.History
@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -146,28 +147,24 @@ fun ConversionHistory(
                 if (isEmpty) {
                     EmptyHistoryState(modifier = Modifier.fillMaxSize())
                 } else {
-                    LazyColumn(
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(3),
                         modifier = Modifier
                             .fillMaxSize()
                             .testTag("history_list"),
-                        contentPadding = PaddingValues(vertical = 4.dp)
+                        contentPadding = PaddingValues(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        itemsIndexed(
+                        items(
                             items = records,
-                            key = { _, item -> item.id }
-                        ) { index, record ->
+                            key = { item -> item.id }
+                        ) { record ->
                             ConversionHistoryItem(
                                 record = record,
                                 onClick = { onItemClick(record) },
                                 modifier = Modifier.animateItem()
                             )
-                            if (index < records.lastIndex) {
-                                HorizontalDivider(
-                                    modifier = Modifier.padding(horizontal = spacing.md),
-                                    thickness = 1.dp,
-                                    color = extendedColors.borderSubtle.copy(alpha = 0.65f)
-                                )
-                            }
                         }
                     }
                 }
@@ -191,70 +188,88 @@ fun ConversionHistoryItem(
         record.sdpValue.toString()
     )
 
-    Row(
+    Surface(
+        onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
             .minimumInteractiveComponentSize()
-            .heightIn(min = 48.dp)
-            .clickable(
-                role = Role.Button,
-                onClick = onClick
-            )
+            .heightIn(min = 52.dp)
             .semantics { contentDescription = itemDescription }
-            .padding(horizontal = 16.dp, vertical = 10.dp)
             .testTag("history_item_${record.dpValue}"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        shape = RoundedCornerShape(12.dp),
+        color = extendedColors.secondarySurface,
+        border = BorderStroke(1.dp, extendedColors.borderSubtle)
     ) {
-        Row(
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            modifier = Modifier.weight(1f, fill = false)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = record.dpValue,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 15.sp
-                ),
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = dpUnit,
-                style = MaterialTheme.typography.bodySmall,
-                color = extendedColors.textMuted
-            )
-        }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Text(
+                    text = record.dpValue,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = JetBrainsMonoFontFamily,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 13.sp,
+                        lineHeight = TextUnit.Unspecified
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .alignByBaseline()
+                )
+                Text(
+                    text = dpUnit,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontSize = 10.sp,
+                        lineHeight = TextUnit.Unspecified
+                    ),
+                    color = extendedColors.textMuted,
+                    maxLines = 1,
+                    modifier = Modifier.alignByBaseline()
+                )
+            }
 
-        Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.height(2.dp))
 
-        Row(
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.history_item_separator),
-                style = MaterialTheme.typography.bodyMedium,
-                color = extendedColors.textMuted
-            )
-            Text(
-                text = record.sdpValue.toString(),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 15.sp
-                ),
-                color = extendedColors.resultAccent,
-                maxLines = 1
-            )
-            Text(
-                text = sdpUnit,
-                style = MaterialTheme.typography.bodySmall,
-                color = extendedColors.resultAccent.copy(alpha = 0.8f)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Text(
+                    text = record.sdpValue.toString(),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = JetBrainsMonoFontFamily,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 13.sp,
+                        lineHeight = TextUnit.Unspecified
+                    ),
+                    color = extendedColors.resultAccent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .alignByBaseline()
+                )
+                Text(
+                    text = sdpUnit,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontSize = 10.sp,
+                        lineHeight = TextUnit.Unspecified
+                    ),
+                    color = extendedColors.resultAccent.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    modifier = Modifier.alignByBaseline()
+                )
+            }
         }
     }
 }

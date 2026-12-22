@@ -29,7 +29,7 @@ object DpSdpConverter {
 
     const val MAX_INTEGER_DIGITS = 7
     const val MAX_DECIMAL_DIGITS = 4
-    const val MAX_HISTORY_ITEMS = 5
+    const val MAX_HISTORY_ITEMS = 12
 
     fun appendDigit(currentInput: String, digit: Char): String {
         if (!digit.isDigit()) return currentInput

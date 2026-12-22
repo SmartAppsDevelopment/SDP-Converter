@@ -26,10 +26,10 @@ Calculations use `BigDecimal` with `RoundingMode.HALF_UP` to avoid floating-poin
 
 - **Instant Conversion:** Updates the formula, rounded `SDP` result, and approximate decimal readout on every keystroke.
 - **Three-Section Fixed Layout:**
-  - **Recent Conversions (Top):** Independently scrollable `LazyColumn` showing up to 5 latest saved entries (newest first). Tap any item to restore its `dp` value, or tap **Clear All** to wipe history.
+  - **Recent Conversions (Top):** Independently scrollable 3-column `LazyVerticalGrid` showing up to 12 latest saved entries (newest first). Tap any tile to restore its `dp` value, or tap **Clear All** to wipe history.
   - **Calculator Display (Middle):** Prominent right-aligned `dp` input, live formula line, mint/emerald `SDP` result card with one-tap copy-to-clipboard, and an inline **Dark / Light theme switch**.
   - **Custom Numeric Keypad (Bottom):** Permanently anchored 5-row keypad (`1–9`, `.`, `0`, `⌫`, `AC`, `=`) with tactile ripple, spring press animations, and haptic feedback — no system keyboard required.
-- **Persistent Storage (DataStore):** Saves both the 5 most recent conversions (added only when pressing `=`) and the selected Dark/Light theme across app restarts.
+- **Persistent Storage (DataStore):** Saves both the 12 most recent conversions (added only when pressing `=`) and the selected Dark/Light theme across app restarts.
 - **Smart Input Validation:** Prevents duplicate decimal points, invalid leading zeros, empty/zero history pollution, and excessive digit overflow.
 - **Edge-to-Edge & Adaptive UI:** Handles notches, navigation bars, compact screens, and dynamic system bar contrast automatically.
 
