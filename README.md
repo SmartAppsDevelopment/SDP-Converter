@@ -2,9 +2,13 @@
 
 A minimal, single-screen Android calculator built with **Kotlin** and **Jetpack Compose** that converts density-independent pixels (`dp`) into scalable density pixels (`sdp`) instantaneously.
 
-![DP to SDP Converter — Dark & Light Mode Preview](docs/app_preview.jpg)
+## Screenshots
 
-> **Note:** The preview above is an illustrated UI mockup showing both the Dark and Light modes side by side. You can replace `docs/app_preview.jpg` with a live device screenshot after installing the APK.
+| Real Device Capture (Light Mode) | Dark & Light Mode Preview |
+| :---: | :---: |
+| <img src="docs/screenshot_light.png" alt="Real Light Mode Screenshot" width="240" /> | <img src="docs/app_preview.jpg" alt="Dark & Light Mode Preview" width="460" /> |
+
+> **Note:** `docs/screenshot_light.png` is a real Light Mode device screenshot (taken before switching recent conversions to the 3-column grid). Since this build environment does not have emulator/ADB access to capture live screenshots, save a real Dark Mode screenshot as `docs/screenshot_dark.png` (and update `docs/screenshot_light.png`) when running on your Android device.
 
 ## Conversion Formula
 
